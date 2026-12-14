@@ -1,0 +1,28 @@
+name: iOS Build
+on:
+push:
+branches: [ main, master ]
+pull_request:
+branches: [ main, master ]
+workflow_dispatch:
+jobs:
+build:
+runs-on: macos-15
+steps:
+•  uses: actions/checkout@v4
+•  name: Show Xcode version
+run: xcodebuild -version
+•  name: Install XcodeGen
+run: brew install xcodegen
+•  name: Generate Xcode Project
+run: xcodegen generate
+•  name: Build
+run: |
+xcodebuild build 
+-project SlimClip.xcodeproj 
+-scheme SlimClip 
+-destination 'generic/platform=iOS Simulator' 
+-configuration Release 
+CODE_SIGN_IDENTITY="" 
+CODE_SIGNING_REQUIRED=NO 
+CODE_SIGNING_ALLOWED=NO
