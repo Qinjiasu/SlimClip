@@ -30,7 +30,7 @@ final class UsageQuotaManager: ObservableObject {
     }
 
     func remainingText(isPro: Bool) -> String {
-        isPro ? "Unlimited" : "\(freeRemaining) of \(Self.dailyFreeLimit) left today"
+        isPro ? L10n.t("Unlimited") : L10n.f("%ld of %ld left today", freeRemaining, Self.dailyFreeLimit)
     }
 
     func canProcess(isPro: Bool) -> Bool {

@@ -25,7 +25,7 @@ struct PrivacyScrubView: View {
         ScrollView {
             VStack(spacing: 16) {
                 if let report {
-                    photoCard(image: preview, badge: "BEFORE", badgeTint: Color.black.opacity(0.55))
+                    photoCard(image: preview, badge: L10n.t("BEFORE"), badgeTint: Color.black.opacity(0.55))
                     reportCard(report)
                     if let scrubbed {
                         resultCard(scrubbed)
@@ -43,11 +43,11 @@ struct PrivacyScrubView: View {
         .scrollIndicators(.hidden)
         .overlay {
             if isWorking {
-                ProcessingOverlay(title: "Stripping metadata…", progress: 0.6)
+                ProcessingOverlay(title: L10n.t("Stripping metadata…"), progress: 0.6)
             }
         }
-        .alert("Something went wrong", isPresented: $showError) {
-            Button("OK", role: .cancel) { }
+        .alert(L10n.t("Something went wrong"), isPresented: $showError) {
+            Button(L10n.t("OK"), role: .cancel) { }
         } message: {
             Text(errorMessage)
         }
@@ -75,10 +75,10 @@ struct PrivacyScrubView: View {
                 }
 
                 VStack(spacing: 6) {
-                    Text("Choose a photo")
+                    Text(L10n.t("Choose a photo"))
                         .font(.system(size: 18, weight: .semibold, design: .rounded))
                         .foregroundStyle(.primary)
-                    Text("See the GPS, camera and date data hiding inside it — then strip it out.")
+                    Text(L10n.t("See the GPS, camera and date data hiding inside it — then strip it out."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -144,7 +144,7 @@ struct PrivacyScrubView: View {
         PanelCard {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(report.isClean ? "Nothing sensitive found" : "\(report.findings.count) hidden fields")
+                    Text(report.isClean ? L10n.t("Nothing sensitive found") : L10n.f("%ld hidden fields", report.findings.count))
                         .font(.system(size: 17, weight: .bold, design: .rounded))
                     Text(report.dimensionText)
                         .font(.caption)
@@ -154,7 +154,7 @@ struct PrivacyScrubView: View {
                 Spacer()
 
                 PhotosPicker(selection: $pickerItem, matching: .images, photoLibrary: .shared()) {
-                    Text("Change")
+                    Text(L10n.t("Change"))
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(SCTheme.accent)
                 }
@@ -163,7 +163,7 @@ struct PrivacyScrubView: View {
             if report.findings.isEmpty {
                 InfoBanner(
                     kind: .success,
-                    text: "No GPS, camera, lens or date tags were found in this file."
+                    text: L10n.t("No GPS, camera, lens or date tags were found in this file.")
                 )
             } else {
                 VStack(spacing: 11) {
@@ -193,13 +193,13 @@ struct PrivacyScrubView: View {
             Button {
                 scrub()
             } label: {
-                Label("Remove metadata", systemImage: "eraser.fill")
+                Label(L10n.t("Remove metadata"), systemImage: "eraser.fill")
             }
             .buttonStyle(PrimaryButtonStyle())
 
             Text(store.isPro
-                 ? "Pro · unlimited runs"
-                 : "\(quota.freeRemaining) of \(UsageQuotaManager.dailyFreeLimit) free runs left today")
+                 ? L10n.t("Pro · unlimited runs")
+                 : L10n.f("%ld of %ld free runs left today", quota.freeRemaining, UsageQuotaManager.dailyFreeLimit))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity)
@@ -212,11 +212,11 @@ struct PrivacyScrubView: View {
         PanelCard {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Cleaned")
+                    Text(L10n.t("Cleaned"))
                         .font(.system(size: 17, weight: .bold, design: .rounded))
                     Text(output.cleanReport.isClean
-                         ? "\(output.originalReport.findings.count) fields removed · \(output.cleanReport.findings.count) left"
-                         : "\(output.cleanReport.findings.count) fields remain")
+                         ? L10n.f("%ld fields removed · %ld left", output.originalReport.findings.count, output.cleanReport.findings.count)
+                         : L10n.f("%ld fields remain", output.cleanReport.findings.count))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -237,7 +237,7 @@ struct PrivacyScrubView: View {
 
             SizeCompareBar(originalBytes: output.originalBytes, newBytes: output.cleanedBytes)
 
-            MetricRow(label: "Metadata", value: output.cleanReport.isClean ? "None" : "\(output.cleanReport.findings.count) left", highlighted: output.cleanReport.isClean)
+            MetricRow(label: L10n.t("Metadata"), value: output.cleanReport.isClean ? L10n.t("None") : L10n.f("%ld left", output.cleanReport.findings.count), highlighted: output.cleanReport.isClean)
 
             if let banner {
                 InfoBanner(kind: .success, text: banner)
@@ -247,20 +247,20 @@ struct PrivacyScrubView: View {
                 Button {
                     saveResult(output)
                 } label: {
-                    Label("Save to Photos", systemImage: "square.and.arrow.down")
+                    Label(L10n.t("Save to Photos"), systemImage: "square.and.arrow.down")
                 }
                 .buttonStyle(PrimaryButtonStyle())
 
                 HStack(spacing: 10) {
                     ShareLink(item: output.outputURL) {
-                        Label("Share", systemImage: "square.and.arrow.up")
+                        Label(L10n.t("Share"), systemImage: "square.and.arrow.up")
                     }
                     .buttonStyle(SecondaryButtonStyle())
 
                     Button {
                         reset()
                     } label: {
-                        Label("Another", systemImage: "arrow.clockwise")
+                        Label(L10n.t("Another"), systemImage: "arrow.clockwise")
                     }
                     .buttonStyle(SecondaryButtonStyle())
                 }
@@ -270,11 +270,11 @@ struct PrivacyScrubView: View {
 
     private var tipsCard: some View {
         PanelCard {
-            SectionTitle("What gets removed")
-            tipRow(icon: "location.slash.fill", text: "GPS coordinates, altitude and location timestamps.")
-            tipRow(icon: "camera.fill", text: "Camera make, model, lens and serial number.")
-            tipRow(icon: "calendar.badge.minus", text: "Capture date, software tags and embedded comments.")
-            tipRow(icon: "arrow.triangle.2.circlepath", text: "The pixels are re-written once, keeping the photo upright.")
+            SectionTitle(L10n.t("What gets removed"))
+            tipRow(icon: "location.slash.fill", text: L10n.t("GPS coordinates, altitude and location timestamps."))
+            tipRow(icon: "camera.fill", text: L10n.t("Camera make, model, lens and serial number."))
+            tipRow(icon: "calendar.badge.minus", text: L10n.t("Capture date, software tags and embedded comments."))
+            tipRow(icon: "arrow.triangle.2.circlepath", text: L10n.t("The pixels are re-written once, keeping the photo upright."))
         }
     }
 
@@ -355,7 +355,7 @@ struct PrivacyScrubView: View {
         Task {
             do {
                 try await PhotoLibrary.saveImage(at: output.outputURL)
-                banner = "Saved to your photo library."
+                banner = L10n.t("Saved to your photo library.")
             } catch {
                 errorMessage = error.localizedDescription
                 showError = true

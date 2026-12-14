@@ -154,7 +154,7 @@ struct SizeCompareBar: View {
 
     var body: some View {
         VStack(spacing: 9) {
-            bar(title: "Original", bytes: originalBytes, fraction: 1, tint: Color.primary.opacity(0.22))
+            bar(title: L10n.t("Original"), bytes: originalBytes, fraction: 1, tint: Color.primary.opacity(0.22))
             bar(title: "SlimClip", bytes: newBytes, fraction: newFraction, tint: SCTheme.accent)
         }
     }

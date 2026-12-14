@@ -83,8 +83,8 @@ enum PrivacyScrubber {
             if let altitude = gps[Key.gpsAltitude] as? Double, altitude != 0 {
                 parts.append(String(format: "%.0f m", altitude))
             }
-            let detail = parts.isEmpty ? "Location tags embedded in the file" : parts.joined(separator: "  ·  ")
-            findings.append(PrivacyFinding(title: "GPS location", detail: detail, systemImage: "location.fill"))
+            let detail = parts.isEmpty ? L10n.t("Location tags embedded in the file") : parts.joined(separator: "  ·  ")
+            findings.append(PrivacyFinding(title: L10n.t("GPS location"), detail: detail, systemImage: "location.fill"))
         }
 
         if let tiff = properties[Key.tiff] as? [String: Any] {
@@ -93,51 +93,51 @@ enum PrivacyScrubber {
                 .filter { !$0.isEmpty }
                 .joined(separator: " ")
             if !camera.isEmpty {
-                findings.append(PrivacyFinding(title: "Camera model", detail: camera, systemImage: "camera.fill"))
+                findings.append(PrivacyFinding(title: L10n.t("Camera model"), detail: camera, systemImage: "camera.fill"))
             }
             if let software = tiff[Key.tiffSoftware] as? String, !software.isEmpty {
-                findings.append(PrivacyFinding(title: "Software tag", detail: software, systemImage: "wand.and.stars"))
+                findings.append(PrivacyFinding(title: L10n.t("Software tag"), detail: software, systemImage: "wand.and.stars"))
             }
             if let artist = tiff[Key.tiffArtist] as? String, !artist.isEmpty {
-                findings.append(PrivacyFinding(title: "Author", detail: artist, systemImage: "person.fill"))
+                findings.append(PrivacyFinding(title: L10n.t("Author"), detail: artist, systemImage: "person.fill"))
             }
         }
 
         if let exif = properties[Key.exif] as? [String: Any] {
             if let date = exif[Key.exifDateOriginal] as? String, !date.isEmpty {
-                findings.append(PrivacyFinding(title: "Date taken", detail: date, systemImage: "calendar"))
+                findings.append(PrivacyFinding(title: L10n.t("Date taken"), detail: date, systemImage: "calendar"))
             }
             if let lens = exif[Key.exifLensModel] as? String, !lens.isEmpty {
-                findings.append(PrivacyFinding(title: "Lens", detail: lens, systemImage: "camera.aperture"))
+                findings.append(PrivacyFinding(title: L10n.t("Lens"), detail: lens, systemImage: "camera.aperture"))
             }
             if let serial = exif[Key.exifBodySerial] as? String, !serial.isEmpty {
-                findings.append(PrivacyFinding(title: "Camera serial", detail: serial, systemImage: "number"))
+                findings.append(PrivacyFinding(title: L10n.t("Camera serial"), detail: serial, systemImage: "number"))
             }
             if let comment = exif[Key.exifUserComment] as? String, !comment.isEmpty {
-                findings.append(PrivacyFinding(title: "Embedded comment", detail: comment, systemImage: "text.bubble.fill"))
+                findings.append(PrivacyFinding(title: L10n.t("Embedded comment"), detail: comment, systemImage: "text.bubble.fill"))
             }
         }
 
         if let iptc = properties[Key.iptc] as? [String: Any], !iptc.isEmpty {
             findings.append(PrivacyFinding(
-                title: "IPTC tags",
-                detail: "\(iptc.count) fields (author, caption, keywords)",
+                title: L10n.t("IPTC tags"),
+                detail: L10n.f("%ld fields (author, caption, keywords)", iptc.count),
                 systemImage: "tag.fill"
             ))
         }
 
         if let aux = properties[Key.exifAux] as? [String: Any], !aux.isEmpty {
             findings.append(PrivacyFinding(
-                title: "Lens & body data",
-                detail: "\(aux.count) auxiliary fields",
+                title: L10n.t("Lens & body data"),
+                detail: L10n.f("%ld auxiliary fields", aux.count),
                 systemImage: "camera.metering.center.weighted"
             ))
         }
 
         if let photoshop = properties[Key.photoshop] as? [String: Any], !photoshop.isEmpty {
             findings.append(PrivacyFinding(
-                title: "Photoshop resource block",
-                detail: "\(photoshop.count) fields",
+                title: L10n.t("Photoshop resource block"),
+                detail: L10n.f("%ld fields", photoshop.count),
                 systemImage: "square.stack.3d.up.fill"
             ))
         }

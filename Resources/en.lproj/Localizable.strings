@@ -1,0 +1,192 @@
+/*
+  SlimClip — English (base language).
+  Keys are the source English text; this file keeps every key explicit so the app
+  reads the same on an English device even if the base localisation is skipped.
+*/
+
+/* ContentView • tab bar & top bar */
+"Compress" = "Compress";
+"Live" = "Live";
+"Privacy" = "Privacy";
+"On-device media toolkit" = "On-device media toolkit";
+"Settings" = "Settings";
+"Pro active" = "Pro active";
+"%ld free runs left today" = "%ld free runs left today";
+
+/* Shared */
+"Something went wrong" = "Something went wrong";
+"OK" = "OK";
+"Change" = "Change";
+"Share" = "Share";
+"Save to Photos" = "Save to Photos";
+"Saved to your photo library." = "Saved to your photo library.";
+"Original" = "Original";
+"Pro · unlimited runs" = "Pro · unlimited runs";
+"%ld of %ld free runs left today" = "%ld of %ld free runs left today";
+
+/* Video compression */
+"Choose a video" = "Choose a video";
+"Slim it down right on this iPhone. Nothing is uploaded, ever." = "Slim it down right on this iPhone. Nothing is uploaded, ever.";
+"Selected video" = "Selected video";
+"Quality" = "Quality";
+"High" = "High";
+"Balanced" = "Balanced";
+"Tiny" = "Tiny";
+"Keeps full HD detail. Best for sharing to a big screen." = "Keeps full HD detail. Best for sharing to a big screen.";
+"Great quality at a fraction of the size. Recommended." = "Great quality at a fraction of the size. Recommended.";
+"Smallest file. Made for chat apps and email." = "Smallest file. Made for chat apps and email.";
+"Compress video" = "Compress video";
+"Ready" = "Ready";
+"%ld%% smaller than the original" = "%ld%% smaller than the original";
+"Already well compressed" = "Already well compressed";
+"Duration" = "Duration";
+"Saved" = "Saved";
+"This preset can't beat the original file size. Keep the original, or try a different source." = "This preset can't beat the original file size. Keep the original, or try a different source.";
+"Again" = "Again";
+"How it works" = "How it works";
+"Encoding runs in this app with Apple's hardware encoder." = "Encoding runs in this app with Apple's hardware encoder.";
+"No account, no upload, no analytics — ever." = "No account, no upload, no analytics — ever.";
+"Your original stays untouched. You get a new copy." = "Your original stays untouched. You get a new copy.";
+"Preparing video…" = "Preparing video…";
+"Compressing with %@…" = "Compressing with %@…";
+"Finishing up…" = "Finishing up…";
+
+/* Live Photo */
+"Choose a Live Photo" = "Choose a Live Photo";
+"Turn its hidden 3-second clip into a video or a looping GIF." = "Turn its hidden 3-second clip into a video or a looping GIF.";
+"Output" = "Output";
+"Writes a looping GIF by sampling the clip frame by frame." = "Writes a looping GIF by sampling the clip frame by frame.";
+"Exports the motion part of your Live Photo as a normal video." = "Exports the motion part of your Live Photo as a normal video.";
+"Video" = "Video";
+"Shrink the video" = "Shrink the video";
+"Re-encode to 720p when it saves space." = "Re-encode to 720p when it saves space.";
+"Make GIF" = "Make GIF";
+"Export video" = "Export video";
+"GIF ready" = "GIF ready";
+"Video ready" = "Video ready";
+"%@ · saved as a new item" = "%@ · saved as a new item";
+"Good to know" = "Good to know";
+"The clip inside a Live Photo is about 3 seconds long — that's what becomes the video or GIF." = "The clip inside a Live Photo is about 3 seconds long — that's what becomes the video or GIF.";
+"Everything is read and written on this iPhone. Nothing is uploaded." = "Everything is read and written on this iPhone. Nothing is uploaded.";
+"Your original Live Photo is never changed." = "Your original Live Photo is never changed.";
+"SlimClip needs photo library access to read the motion clip inside a Live Photo. You can allow it in Settings › SlimClip." = "SlimClip needs photo library access to read the motion clip inside a Live Photo. You can allow it in Settings › SlimClip.";
+"That item isn't a Live Photo. Please pick one from the Live Photos album." = "That item isn't a Live Photo. Please pick one from the Live Photos album.";
+"Reading Live Photo…" = "Reading Live Photo…";
+"Exporting video…" = "Exporting video…";
+"Building GIF…" = "Building GIF…";
+"Building GIF… %ld%%" = "Building GIF… %ld%%";
+"Shrinking…" = "Shrinking…";
+
+/* Privacy scrub */
+"Stripping metadata…" = "Stripping metadata…";
+"Choose a photo" = "Choose a photo";
+"See the GPS, camera and date data hiding inside it — then strip it out." = "See the GPS, camera and date data hiding inside it — then strip it out.";
+"BEFORE" = "BEFORE";
+"Nothing sensitive found" = "Nothing sensitive found";
+"%ld hidden fields" = "%ld hidden fields";
+"No GPS, camera, lens or date tags were found in this file." = "No GPS, camera, lens or date tags were found in this file.";
+"Remove metadata" = "Remove metadata";
+"Cleaned" = "Cleaned";
+"%ld fields removed · %ld left" = "%ld fields removed · %ld left";
+"%ld fields remain" = "%ld fields remain";
+"Metadata" = "Metadata";
+"None" = "None";
+"%ld left" = "%ld left";
+"Another" = "Another";
+"What gets removed" = "What gets removed";
+"GPS coordinates, altitude and location timestamps." = "GPS coordinates, altitude and location timestamps.";
+"Camera make, model, lens and serial number." = "Camera make, model, lens and serial number.";
+"Capture date, software tags and embedded comments." = "Capture date, software tags and embedded comments.";
+"The pixels are re-written once, keeping the photo upright." = "The pixels are re-written once, keeping the photo upright.";
+
+/* Privacy findings */
+"GPS location" = "GPS location";
+"Location tags embedded in the file" = "Location tags embedded in the file";
+"Camera model" = "Camera model";
+"Software tag" = "Software tag";
+"Author" = "Author";
+"Date taken" = "Date taken";
+"Lens" = "Lens";
+"Camera serial" = "Camera serial";
+"Embedded comment" = "Embedded comment";
+"IPTC tags" = "IPTC tags";
+"%ld fields (author, caption, keywords)" = "%ld fields (author, caption, keywords)";
+"Lens & body data" = "Lens & body data";
+"%ld auxiliary fields" = "%ld auxiliary fields";
+"Photoshop resource block" = "Photoshop resource block";
+"%ld fields" = "%ld fields";
+
+/* Settings */
+"Purchases" = "Purchases";
+"Unlock Pro · %@ once" = "Unlock Pro · %@ once";
+"Restore Purchases" = "Restore Purchases";
+"Storage" = "Storage";
+"Temporary files" = "Temporary files";
+"Clear temporary files" = "Clear temporary files";
+"About" = "About";
+"Version" = "Version";
+"Privacy Policy" = "Privacy Policy";
+"Support" = "Support";
+"Terms of Use" = "Terms of Use";
+"Email support" = "Email support";
+"Follow" = "Follow";
+"Follow %@ on X" = "Follow %@ on X";
+"New tools and updates are announced on X. SlimClip has no account and no newsletter, so this is the only place to reach us besides email." = "New tools and updates are announced on X. SlimClip has no account and no newsletter, so this is the only place to reach us besides email.";
+"SlimClip has no account, no server and no analytics. Photos and videos are read, processed and written on this iPhone only. Temporary copies are removed when you clear them or when iOS reclaims space." = "SlimClip has no account, no server and no analytics. Photos and videos are read, processed and written on this iPhone only. Temporary copies are removed when you clear them or when iOS reclaims space.";
+"Done" = "Done";
+"Clear temporary files?" = "Clear temporary files?";
+"Clear" = "Clear";
+"Cancel" = "Cancel";
+"This only removes copies SlimClip made while processing. Your photo library is untouched." = "This only removes copies SlimClip made while processing. Your photo library is untouched.";
+"Purchase" = "Purchase";
+"SlimClip Pro" = "SlimClip Pro";
+"Free plan" = "Free plan";
+"Lifetime unlocked" = "Lifetime unlocked";
+"%ld of %ld runs left today" = "%ld of %ld runs left today";
+"Unlock" = "Unlock";
+
+/* Paywall */
+"Runs per day" = "Runs per day";
+"Video compression" = "Video compression";
+"Live Photo → GIF" = "Live Photo → GIF";
+"Metadata scrub" = "Metadata scrub";
+"Works offline" = "Works offline";
+"Account required" = "Account required";
+"Unlimited" = "Unlimited";
+"Yes" = "Yes";
+"No" = "No";
+"Close" = "Close";
+"Unlimited slimming, GIFs and clean photos.\nOne payment, yours for good." = "Unlimited slimming, GIFs and clean photos.\nOne payment, yours for good.";
+"What you get" = "What you get";
+"Free" = "Free";
+"Pro" = "Pro";
+"Lifetime unlock" = "Lifetime unlock";
+"ONE TIME" = "ONE TIME";
+"Pay once, keep every tool unlimited" = "Pay once, keep every tool unlimited";
+"forever" = "forever";
+"Processing…" = "Processing…";
+"Unlock forever · %@" = "Unlock forever · %@";
+"SlimClip Pro is a one-time purchase. There is no subscription, so nothing renews and there is nothing to cancel. Family Sharing is not enabled for this unlock." = "SlimClip Pro is a one-time purchase. There is no subscription, so nothing renews and there is nothing to cancel. Family Sharing is not enabled for this unlock.";
+"Privacy" = "Privacy";
+"Terms" = "Terms";
+
+/* Purchases & quota */
+"Products couldn't be loaded. Check your connection and try again." = "Products couldn't be loaded. Check your connection and try again.";
+"This unlock isn't available right now. Please try again in a moment." = "This unlock isn't available right now. Please try again in a moment.";
+"Your purchase is waiting for approval. Pro unlocks as soon as it's approved." = "Your purchase is waiting for approval. Pro unlocks as soon as it's approved.";
+"Restore failed: %@" = "Restore failed: %@";
+"No previous purchase was found on this Apple Account." = "No previous purchase was found on this Apple Account.";
+"%ld of %ld left today" = "%ld of %ld left today";
+
+/* Errors */
+"This file couldn't be read. Please try a different video or photo." = "This file couldn't be read. Please try a different video or photo.";
+"No video track was found in this file." = "No video track was found in this file.";
+"This video can't be re-encoded on this device. Try another file." = "This video can't be re-encoded on this device. Try another file.";
+"The export didn't finish. Please try again." = "The export didn't finish. Please try again.";
+"The export was cancelled." = "The export was cancelled.";
+"That item isn't a Live Photo. Pick a Live Photo from your library." = "That item isn't a Live Photo. Pick a Live Photo from your library.";
+"This Live Photo has no video part to export." = "This Live Photo has no video part to export.";
+"This photo couldn't be opened. Please try a different one." = "This photo couldn't be opened. Please try a different one.";
+"The cleaned photo couldn't be written. Please try again." = "The cleaned photo couldn't be written. Please try again.";
+"SlimClip can't save to your photo library. Allow “Add Photos Only” access in Settings › SlimClip." = "SlimClip can't save to your photo library. Allow “Add Photos Only” access in Settings › SlimClip.";
+"Saving to your photo library failed. Please try again." = "Saving to your photo library failed. Please try again.";

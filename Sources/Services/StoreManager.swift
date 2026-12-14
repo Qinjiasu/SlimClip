@@ -57,14 +57,14 @@ final class StoreManager: ObservableObject {
             let loaded = try await Product.products(for: ProductID.all)
             products = loaded
         } catch {
-            alertMessage = "Products couldn't be loaded. Check your connection and try again."
+            alertMessage = L10n.t("Products couldn't be loaded. Check your connection and try again.")
         }
     }
 
     @discardableResult
     func purchase(productID: String) async -> Bool {
         guard let product = product(id: productID) else {
-            alertMessage = "This unlock isn't available right now. Please try again in a moment."
+            alertMessage = L10n.t("This unlock isn't available right now. Please try again in a moment.")
             return false
         }
         isPurchasing = true
@@ -80,7 +80,7 @@ final class StoreManager: ObservableObject {
             case .userCancelled:
                 return false
             case .pending:
-                alertMessage = "Your purchase is waiting for approval. Pro unlocks as soon as it's approved."
+                alertMessage = L10n.t("Your purchase is waiting for approval. Pro unlocks as soon as it's approved.")
                 return false
             @unknown default:
                 return false
@@ -98,12 +98,12 @@ final class StoreManager: ObservableObject {
         do {
             try await AppStore.sync()
         } catch {
-            alertMessage = "Restore failed: \(error.localizedDescription)"
+            alertMessage = L10n.f("Restore failed: %@", error.localizedDescription)
             return false
         }
         await refreshEntitlements()
         if !isPro {
-            alertMessage = "No previous purchase was found on this Apple Account."
+            alertMessage = L10n.t("No previous purchase was found on this Apple Account.")
         }
         return isPro
     }

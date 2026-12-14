@@ -1,0 +1,5 @@
+/* SlimClip — Info.plist strings (English, base language). */
+
+CFBundleDisplayName = "SlimClip";
+NSPhotoLibraryUsageDescription = "SlimClip needs access to your photo library so you can pick videos, Live Photos and photos to slim down or clean. Everything is processed on this iPhone and never uploaded.";
+NSPhotoLibraryAddUsageDescription = "SlimClip saves the finished video, GIF or cleaned photo back to your photo library. Everything is processed on this iPhone and never uploaded.";

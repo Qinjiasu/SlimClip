@@ -16,12 +16,12 @@ struct PaywallView: View {
     }
 
     private let features: [Feature] = [
-        Feature(title: "Runs per day", free: "2", pro: "Unlimited"),
-        Feature(title: "Video compression", free: "Yes", pro: "Yes"),
-        Feature(title: "Live Photo → GIF", free: "Yes", pro: "Yes"),
-        Feature(title: "Metadata scrub", free: "Yes", pro: "Yes"),
-        Feature(title: "Works offline", free: "Yes", pro: "Yes"),
-        Feature(title: "Account required", free: "No", pro: "No")
+        Feature(title: L10n.t("Runs per day"), free: "2", pro: L10n.t("Unlimited")),
+        Feature(title: L10n.t("Video compression"), free: L10n.t("Yes"), pro: L10n.t("Yes")),
+        Feature(title: L10n.t("Live Photo → GIF"), free: L10n.t("Yes"), pro: L10n.t("Yes")),
+        Feature(title: L10n.t("Metadata scrub"), free: L10n.t("Yes"), pro: L10n.t("Yes")),
+        Feature(title: L10n.t("Works offline"), free: L10n.t("Yes"), pro: L10n.t("Yes")),
+        Feature(title: L10n.t("Account required"), free: L10n.t("No"), pro: L10n.t("No"))
     ]
 
     var body: some View {
@@ -51,7 +51,7 @@ struct PaywallView: View {
                             .frame(width: 30, height: 30)
                             .background(Circle().fill(Color.primary.opacity(0.07)))
                     }
-                    .accessibilityLabel("Close")
+                    .accessibilityLabel(L10n.t("Close"))
                 }
             }
         }
@@ -59,11 +59,11 @@ struct PaywallView: View {
             if store.isPro { dismiss() }
             Task { await store.loadProducts() }
         }
-        .alert("Purchase", isPresented: Binding(
+        .alert(L10n.t("Purchase"), isPresented: Binding(
             get: { store.alertMessage != nil },
             set: { newValue in if !newValue { store.alertMessage = nil } }
         )) {
-            Button("OK", role: .cancel) { store.alertMessage = nil }
+            Button(L10n.t("OK"), role: .cancel) { store.alertMessage = nil }
         } message: {
             Text(store.alertMessage ?? "")
         }
@@ -84,10 +84,10 @@ struct PaywallView: View {
             .shadow(color: SCTheme.accent.opacity(0.35), radius: 18, x: 0, y: 10)
             .padding(.top, 14)
 
-            Text("SlimClip Pro")
+            Text(L10n.t("SlimClip Pro"))
                 .font(.system(size: 28, weight: .bold, design: .rounded))
 
-            Text("Unlimited slimming, GIFs and clean photos.\nOne payment, yours for good.")
+            Text(L10n.t("Unlimited slimming, GIFs and clean photos.\nOne payment, yours for good."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -101,14 +101,14 @@ struct PaywallView: View {
         PanelCard {
             Grid(alignment: .leading, horizontalSpacing: 10, verticalSpacing: 11) {
                 GridRow {
-                    Text("What you get")
+                    Text(L10n.t("What you get"))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
-                    Text("Free")
+                    Text(L10n.t("Free"))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .center)
-                    Text("Pro")
+                    Text(L10n.t("Pro"))
                         .font(.caption.weight(.bold))
                         .foregroundStyle(SCTheme.accent)
                         .frame(maxWidth: .infinity, alignment: .center)
@@ -151,16 +151,16 @@ struct PaywallView: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
-                    Text("Lifetime unlock")
+                    Text(L10n.t("Lifetime unlock"))
                         .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    Text("ONE TIME")
+                    Text(L10n.t("ONE TIME"))
                         .font(.system(size: 9, weight: .heavy, design: .rounded))
                         .foregroundStyle(.white)
                         .padding(.horizontal, 7)
                         .padding(.vertical, 3)
                         .background(Capsule().fill(SCTheme.brandGradient))
                 }
-                Text("Pay once, keep every tool unlimited")
+                Text(L10n.t("Pay once, keep every tool unlimited"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -170,7 +170,7 @@ struct PaywallView: View {
             VStack(alignment: .trailing, spacing: 1) {
                 Text(store.lifetimePriceText)
                     .font(.system(size: 17, weight: .bold, design: .rounded))
-                Text("forever")
+                Text(L10n.t("forever"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -208,7 +208,7 @@ struct PaywallView: View {
             Button {
                 Task { _ = await store.restore() }
             } label: {
-                Text("Restore Purchases")
+                Text(L10n.t("Restore Purchases"))
                     .font(.footnote.weight(.medium))
                     .foregroundStyle(.secondary)
             }
@@ -217,24 +217,24 @@ struct PaywallView: View {
     }
 
     private var ctaTitle: String {
-        if store.isPurchasing { return "Processing…" }
-        return "Unlock forever · \(store.lifetimePriceText)"
+        if store.isPurchasing { return L10n.t("Processing…") }
+        return L10n.f("Unlock forever · %@", store.lifetimePriceText)
     }
 
     // MARK: Footer
 
     private var footer: some View {
         VStack(spacing: 10) {
-            Text("SlimClip Pro is a one-time purchase. There is no subscription, so nothing renews and there is nothing to cancel. Family Sharing is not enabled for this unlock.")
+            Text(L10n.t("SlimClip Pro is a one-time purchase. There is no subscription, so nothing renews and there is nothing to cancel. Family Sharing is not enabled for this unlock."))
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 16) {
-                Link("Privacy", destination: AppLinks.privacyPolicy)
-                Link("Terms", destination: AppLinks.terms)
-                Link("Support", destination: AppLinks.support)
+                Link(L10n.t("Privacy"), destination: AppLinks.privacyPolicy)
+                Link(L10n.t("Terms"), destination: AppLinks.terms)
+                Link(L10n.t("Support"), destination: AppLinks.support)
                 Link("X", destination: AppLinks.xProfile)
             }
             .font(.caption2.weight(.medium))

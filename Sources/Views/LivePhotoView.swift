@@ -60,8 +60,8 @@ struct LivePhotoView: View {
                 ProcessingOverlay(title: statusText, progress: progress)
             }
         }
-        .alert("Something went wrong", isPresented: $showError) {
-            Button("OK", role: .cancel) { }
+        .alert(L10n.t("Something went wrong"), isPresented: $showError) {
+            Button(L10n.t("OK"), role: .cancel) { }
         } message: {
             Text(errorMessage)
         }
@@ -89,10 +89,10 @@ struct LivePhotoView: View {
                 }
 
                 VStack(spacing: 6) {
-                    Text("Choose a Live Photo")
+                    Text(L10n.t("Choose a Live Photo"))
                         .font(.system(size: 18, weight: .semibold, design: .rounded))
                         .foregroundStyle(.primary)
-                    Text("Turn its hidden 3-second clip into a video or a looping GIF.")
+                    Text(L10n.t("Turn its hidden 3-second clip into a video or a looping GIF."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -148,7 +148,7 @@ struct LivePhotoView: View {
                 Spacer()
 
                 PhotosPicker(selection: $pickerItem, matching: .livePhotos, photoLibrary: .shared()) {
-                    Text("Change")
+                    Text(L10n.t("Change"))
                         .font(.system(size: 12, weight: .semibold, design: .rounded))
                         .foregroundStyle(.primary)
                         .padding(.horizontal, 12)
@@ -171,20 +171,20 @@ struct LivePhotoView: View {
     private var modeCard: some View {
         PanelCard {
             SectionTitle(
-                "Output",
+                L10n.t("Output"),
                 subtitle: wantsGIF
-                    ? "Writes a looping GIF by sampling the clip frame by frame."
-                    : "Exports the motion part of your Live Photo as a normal video."
+                    ? L10n.t("Writes a looping GIF by sampling the clip frame by frame.")
+                    : L10n.t("Exports the motion part of your Live Photo as a normal video.")
             )
 
-            SegmentedPills(titles: ["Video", "GIF"], index: $modeIndex)
+            SegmentedPills(titles: [L10n.t("Video"), "GIF"], index: $modeIndex)
 
             if !wantsGIF {
                 Toggle(isOn: $compressVideo) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Shrink the video")
+                        Text(L10n.t("Shrink the video"))
                             .font(.system(size: 14, weight: .medium))
-                        Text("Re-encode to 720p when it saves space.")
+                        Text(L10n.t("Re-encode to 720p when it saves space."))
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
@@ -201,7 +201,7 @@ struct LivePhotoView: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: wantsGIF ? "photo.stack" : "film")
-                    Text(wantsGIF ? "Make GIF" : "Export video")
+                    Text(wantsGIF ? L10n.t("Make GIF") : L10n.t("Export video"))
                 }
             }
             .buttonStyle(PrimaryButtonStyle())
@@ -209,8 +209,8 @@ struct LivePhotoView: View {
             HStack(spacing: 5) {
                 Image(systemName: store.isPro ? "infinity" : "bolt.horizontal.circle")
                 Text(store.isPro
-                     ? "Pro · unlimited runs"
-                     : "\(quota.freeRemaining) of \(UsageQuotaManager.dailyFreeLimit) free runs left today")
+                     ? L10n.t("Pro · unlimited runs")
+                     : L10n.f("%ld of %ld free runs left today", quota.freeRemaining, UsageQuotaManager.dailyFreeLimit))
             }
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -223,9 +223,9 @@ struct LivePhotoView: View {
         PanelCard {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(resultGIF != nil ? "GIF ready" : "Video ready")
+                    Text(resultGIF != nil ? L10n.t("GIF ready") : L10n.t("Video ready"))
                         .font(.system(size: 17, weight: .bold, design: .rounded))
-                    Text("\(FileStore.formatted(resultBytes)) · saved as a new item")
+                    Text(L10n.f("%@ · saved as a new item", FileStore.formatted(resultBytes)))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -259,14 +259,14 @@ struct LivePhotoView: View {
                 Button {
                     saveResult()
                 } label: {
-                    Label("Save to Photos", systemImage: "square.and.arrow.down")
+                    Label(L10n.t("Save to Photos"), systemImage: "square.and.arrow.down")
                 }
                 .buttonStyle(PrimaryButtonStyle())
 
                 HStack(spacing: 10) {
                     if let shareURL = resultVideo ?? resultGIF {
                         ShareLink(item: shareURL) {
-                            Label("Share", systemImage: "square.and.arrow.up")
+                            Label(L10n.t("Share"), systemImage: "square.and.arrow.up")
                         }
                         .buttonStyle(SecondaryButtonStyle())
                     }
@@ -274,7 +274,7 @@ struct LivePhotoView: View {
                     Button {
                         clearResult()
                     } label: {
-                        Label("Again", systemImage: "arrow.clockwise")
+                        Label(L10n.t("Again"), systemImage: "arrow.clockwise")
                     }
                     .buttonStyle(SecondaryButtonStyle())
                 }
@@ -284,10 +284,10 @@ struct LivePhotoView: View {
 
     private var tipsCard: some View {
         PanelCard {
-            SectionTitle("Good to know")
-            tipRow(icon: "livephoto.play", text: "The clip inside a Live Photo is about 3 seconds long — that's what becomes the video or GIF.")
-            tipRow(icon: "lock.shield", text: "Everything is read and written on this iPhone. Nothing is uploaded.")
-            tipRow(icon: "photo.on.rectangle", text: "Your original Live Photo is never changed.")
+            SectionTitle(L10n.t("Good to know"))
+            tipRow(icon: "livephoto.play", text: L10n.t("The clip inside a Live Photo is about 3 seconds long — that's what becomes the video or GIF."))
+            tipRow(icon: "lock.shield", text: L10n.t("Everything is read and written on this iPhone. Nothing is uploaded."))
+            tipRow(icon: "photo.on.rectangle", text: L10n.t("Your original Live Photo is never changed."))
         }
     }
 
@@ -313,14 +313,14 @@ struct LivePhotoView: View {
         defer { isLoadingSource = false }
 
         guard await PhotoLibrary.requestLibraryAccess() else {
-            errorMessage = "SlimClip needs photo library access to read the motion clip inside a Live Photo. You can allow it in Settings › SlimClip."
+            errorMessage = L10n.t("SlimClip needs photo library access to read the motion clip inside a Live Photo. You can allow it in Settings › SlimClip.")
             showError = true
             return
         }
 
         guard let identifier = item.itemIdentifier,
               let livePhoto = LivePhotoConverter.livePhotoAsset(identifier: identifier) else {
-            errorMessage = "That item isn't a Live Photo. Please pick one from the Live Photos album."
+            errorMessage = L10n.t("That item isn't a Live Photo. Please pick one from the Live Photos album.")
             showError = true
             return
         }
@@ -345,19 +345,19 @@ struct LivePhotoView: View {
 
         isWorking = true
         progress = 0.03
-        statusText = makeGIF ? "Reading Live Photo…" : "Exporting video…"
+        statusText = makeGIF ? L10n.t("Reading Live Photo…") : L10n.t("Exporting video…")
 
         Task {
             do {
                 let pairedURL = try await LivePhotoConverter.exportPairedVideo(asset: asset)
 
                 if makeGIF {
-                    statusText = "Building GIF…"
+                    statusText = L10n.t("Building GIF…")
                     progress = 0.18
                     let gifURL = try await LivePhotoConverter.makeGIF(from: pairedURL) { value in
                         Task { @MainActor in
                             progress = 0.18 + value * 0.80
-                            statusText = "Building GIF… \(Int(value * 100))%"
+                            statusText = L10n.f("Building GIF… %ld%%", Int(value * 100))
                         }
                     }
                     let bytes = FileStore.size(of: gifURL)
@@ -370,7 +370,7 @@ struct LivePhotoView: View {
                 } else {
                     var finalURL = pairedURL
                     if shouldCompress {
-                        statusText = "Shrinking…"
+                        statusText = L10n.t("Shrinking…")
                         progress = 0.15
                         if let compressed = try? await VideoCompressor.compress(
                             source: pairedURL,
@@ -413,7 +413,7 @@ struct LivePhotoView: View {
                 } else if let resultVideo {
                     try await PhotoLibrary.saveVideo(at: resultVideo)
                 }
-                banner = "Saved to your photo library."
+                banner = L10n.t("Saved to your photo library.")
             } catch {
                 errorMessage = error.localizedDescription
                 showError = true

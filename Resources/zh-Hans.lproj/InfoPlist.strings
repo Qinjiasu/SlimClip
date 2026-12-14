@@ -1,0 +1,5 @@
+/* SlimClip — Info.plist 文案（简体中文）。 */
+
+CFBundleDisplayName = "SlimClip";
+NSPhotoLibraryUsageDescription = "SlimClip 需要访问相册，才能让你挑选要瘦身或清理的视频、实况照片和照片。所有处理都在这台 iPhone 上完成，绝不上传。";
+NSPhotoLibraryAddUsageDescription = "SlimClip 会把做好的视频、GIF 或清理过的照片存回相册。所有处理都在这台 iPhone 上完成，绝不上传。";

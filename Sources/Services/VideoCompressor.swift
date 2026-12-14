@@ -12,9 +12,9 @@ enum CompressionPreset: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .high: return "High"
-        case .balanced: return "Balanced"
-        case .small: return "Tiny"
+        case .high: return L10n.t("High")
+        case .balanced: return L10n.t("Balanced")
+        case .small: return L10n.t("Tiny")
         }
     }
 
@@ -28,9 +28,9 @@ enum CompressionPreset: String, CaseIterable, Identifiable {
 
     var detail: String {
         switch self {
-        case .high: return "Keeps full HD detail. Best for sharing to a big screen."
-        case .balanced: return "Great quality at a fraction of the size. Recommended."
-        case .small: return "Smallest file. Made for chat apps and email."
+        case .high: return L10n.t("Keeps full HD detail. Best for sharing to a big screen.")
+        case .balanced: return L10n.t("Great quality at a fraction of the size. Recommended.")
+        case .small: return L10n.t("Smallest file. Made for chat apps and email.")
         }
     }
 

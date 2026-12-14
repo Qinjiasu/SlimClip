@@ -21,19 +21,19 @@ struct ContentView: View {
             TabView(selection: $selection) {
                 VideoCompressView()
                     .tabItem {
-                        Label("Compress", systemImage: "arrow.down.right.and.arrow.up.left")
+                        Label(L10n.t("Compress"), systemImage: "arrow.down.right.and.arrow.up.left")
                     }
                     .tag(MainTab.compress)
 
                 LivePhotoView()
                     .tabItem {
-                        Label("Live", systemImage: "livephoto")
+                        Label(L10n.t("Live"), systemImage: "livephoto")
                     }
                     .tag(MainTab.live)
 
                 PrivacyScrubView()
                     .tabItem {
-                        Label("Privacy", systemImage: "eye.slash")
+                        Label(L10n.t("Privacy"), systemImage: "eye.slash")
                     }
                     .tag(MainTab.scrub)
             }
@@ -55,7 +55,7 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text("SlimClip")
                     .font(.system(size: 21, weight: .bold, design: .rounded))
-                Text("On-device media toolkit")
+                Text(L10n.t("On-device media toolkit"))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -74,7 +74,7 @@ struct ContentView: View {
                     .background(Circle().fill(SCTheme.card))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Settings")
+            .accessibilityLabel(L10n.t("Settings"))
         }
         .padding(.horizontal, 20)
         .padding(.top, 6)
@@ -103,6 +103,8 @@ struct ContentView: View {
             )
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(store.isPro ? "Pro active" : "\(quota.freeRemaining) free runs left today")
+        .accessibilityLabel(store.isPro
+                            ? L10n.t("Pro active")
+                            : L10n.f("%ld free runs left today", quota.freeRemaining))
     }
 }

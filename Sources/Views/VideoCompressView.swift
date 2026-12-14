@@ -60,8 +60,8 @@ struct VideoCompressView: View {
                 ProcessingOverlay(title: statusText, progress: progress)
             }
         }
-        .alert("Something went wrong", isPresented: $showError) {
-            Button("OK", role: .cancel) { }
+        .alert(L10n.t("Something went wrong"), isPresented: $showError) {
+            Button(L10n.t("OK"), role: .cancel) { }
         } message: {
             Text(errorMessage)
         }
@@ -89,10 +89,10 @@ struct VideoCompressView: View {
                 }
 
                 VStack(spacing: 6) {
-                    Text("Choose a video")
+                    Text(L10n.t("Choose a video"))
                         .font(.system(size: 18, weight: .semibold, design: .rounded))
                         .foregroundStyle(.primary)
-                    Text("Slim it down right on this iPhone. Nothing is uploaded, ever.")
+                    Text(L10n.t("Slim it down right on this iPhone. Nothing is uploaded, ever."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -134,7 +134,7 @@ struct VideoCompressView: View {
                 .frame(width: 52, height: 52)
 
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Selected video")
+                    Text(L10n.t("Selected video"))
                         .font(.system(size: 15, weight: .semibold, design: .rounded))
                     Text("\(FileStore.formattedDuration(source.duration))  ·  \(FileStore.formatted(source.bytes))")
                         .font(.caption)
@@ -145,7 +145,7 @@ struct VideoCompressView: View {
                 Spacer(minLength: 8)
 
                 PhotosPicker(selection: $pickerItem, matching: .videos, photoLibrary: .shared()) {
-                    Text("Change")
+                    Text(L10n.t("Change"))
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(SCTheme.accent)
                 }
@@ -157,7 +157,7 @@ struct VideoCompressView: View {
 
     private var presetCard: some View {
         PanelCard {
-            SectionTitle("Quality", subtitle: preset.detail)
+            SectionTitle(L10n.t("Quality"), subtitle: preset.detail)
 
             SegmentedPills(
                 titles: CompressionPreset.allCases.map { $0.title },
@@ -182,7 +182,7 @@ struct VideoCompressView: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "wand.and.stars")
-                    Text("Compress video")
+                    Text(L10n.t("Compress video"))
                 }
             }
             .buttonStyle(PrimaryButtonStyle())
@@ -190,8 +190,8 @@ struct VideoCompressView: View {
             HStack(spacing: 5) {
                 Image(systemName: store.isPro ? "infinity" : "bolt.horizontal.circle")
                 Text(store.isPro
-                     ? "Pro · unlimited runs"
-                     : "\(quota.freeRemaining) of \(UsageQuotaManager.dailyFreeLimit) free runs left today")
+                     ? L10n.t("Pro · unlimited runs")
+                     : L10n.f("%ld of %ld free runs left today", quota.freeRemaining, UsageQuotaManager.dailyFreeLimit))
             }
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -204,11 +204,11 @@ struct VideoCompressView: View {
         PanelCard {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Ready")
+                    Text(L10n.t("Ready"))
                         .font(.system(size: 17, weight: .bold, design: .rounded))
                     Text(result.isSmaller
-                         ? "\(Int((result.savedFraction * 100).rounded()))% smaller than the original"
-                         : "Already well compressed")
+                         ? L10n.f("%ld%% smaller than the original", Int((result.savedFraction * 100).rounded()))
+                         : L10n.t("Already well compressed"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -222,13 +222,13 @@ struct VideoCompressView: View {
 
             Divider()
 
-            MetricRow(label: "Duration", value: FileStore.formattedDuration(result.duration))
-            MetricRow(label: "Saved", value: FileStore.formatted(result.savedBytes), highlighted: true)
+            MetricRow(label: L10n.t("Duration"), value: FileStore.formattedDuration(result.duration))
+            MetricRow(label: L10n.t("Saved"), value: FileStore.formatted(result.savedBytes), highlighted: true)
 
             if !result.isSmaller {
                 InfoBanner(
                     kind: .warning,
-                    text: "This preset can't beat the original file size. Keep the original, or try a different source."
+                    text: L10n.t("This preset can't beat the original file size. Keep the original, or try a different source.")
                 )
             }
 
@@ -240,13 +240,13 @@ struct VideoCompressView: View {
                 Button {
                     saveToLibrary(result.outputURL)
                 } label: {
-                    Label("Save to Photos", systemImage: "square.and.arrow.down")
+                    Label(L10n.t("Save to Photos"), systemImage: "square.and.arrow.down")
                 }
                 .buttonStyle(PrimaryButtonStyle())
 
                 HStack(spacing: 10) {
                     ShareLink(item: result.outputURL) {
-                        Label("Share", systemImage: "square.and.arrow.up")
+                        Label(L10n.t("Share"), systemImage: "square.and.arrow.up")
                     }
                     .buttonStyle(SecondaryButtonStyle())
 
@@ -254,7 +254,7 @@ struct VideoCompressView: View {
                         self.result = nil
                         self.banner = nil
                     } label: {
-                        Label("Again", systemImage: "arrow.clockwise")
+                        Label(L10n.t("Again"), systemImage: "arrow.clockwise")
                     }
                     .buttonStyle(SecondaryButtonStyle())
                 }
@@ -264,10 +264,10 @@ struct VideoCompressView: View {
 
     private var tipsCard: some View {
         PanelCard {
-            SectionTitle("How it works")
-            tipRow(icon: "iphone", text: "Encoding runs in this app with Apple's hardware encoder.")
-            tipRow(icon: "lock.shield", text: "No account, no upload, no analytics — ever.")
-            tipRow(icon: "photo.on.rectangle", text: "Your original stays untouched. You get a new copy.")
+            SectionTitle(L10n.t("How it works"))
+            tipRow(icon: "iphone", text: L10n.t("Encoding runs in this app with Apple's hardware encoder."))
+            tipRow(icon: "lock.shield", text: L10n.t("No account, no upload, no analytics — ever."))
+            tipRow(icon: "photo.on.rectangle", text: L10n.t("Your original stays untouched. You get a new copy."))
         }
     }
 
@@ -328,7 +328,7 @@ struct VideoCompressView: View {
         result = nil
         isWorking = true
         progress = 0
-        statusText = "Preparing video…"
+        statusText = L10n.t("Preparing video…")
 
         let chosenPreset = preset
         let wasPro = store.isPro
@@ -342,8 +342,8 @@ struct VideoCompressView: View {
                     Task { @MainActor in
                         progress = max(progress, value)
                         statusText = value < 0.99
-                            ? "Compressing with \(chosenPreset.badge)…"
-                            : "Finishing up…"
+                            ? L10n.f("Compressing with %@…", chosenPreset.badge)
+                            : L10n.t("Finishing up…")
                     }
                 }
 
@@ -366,7 +366,7 @@ struct VideoCompressView: View {
         Task {
             do {
                 try await PhotoLibrary.saveVideo(at: url)
-                banner = "Saved to your photo library."
+                banner = L10n.t("Saved to your photo library.")
             } catch {
                 errorMessage = error.localizedDescription
                 showError = true
