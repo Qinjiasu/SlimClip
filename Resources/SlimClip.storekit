@@ -1,0 +1,43 @@
+{
+  "identifier" : "4F6C1A2B",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "7A1C2E90",
+      "localizations" : [
+        {
+          "description" : "Unlimited video compression, Live Photo to GIF and metadata scrubbing. One payment, yours for good. No subscription.",
+          "displayName" : "SlimClip Pro Lifetime",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "无限次视频压缩、实况转 GIF 与隐私抹除。一次买断，永久使用，无订阅。",
+          "displayName" : "SlimClip Pro 永久版",
+          "locale" : "zh_CN"
+        }
+      ],
+      "productID" : "com.qgg.slimclip.pro.lifetime",
+      "referenceName" : "Pro Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

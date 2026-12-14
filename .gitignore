@@ -1,0 +1,9 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+SlimClip.xcodeproj/
+SlimClip.xcworkspace/
+*.ipa
+*.dSYM.zip

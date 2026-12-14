@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlimClip — Support / 支持</title>
+<meta name="description" content="Help and FAQ for SlimClip: video compression, Live Photo to GIF, metadata removal and purchases.">
+<style>
+  :root{
+    --bg:#f5f7f6; --card:#ffffff; --ink:#11161c; --muted:#5d6b76;
+    --mint:#21c7a1; --cyan:#0d9edb; --line:#e3e8e7;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c1013; --card:#151b20; --ink:#f2f5f6; --muted:#9aa8b2; --line:#253038; }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",
+         "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  .hero{background:linear-gradient(135deg,#21c7a1 0%,#0d9edb 100%);color:#fff;padding:56px 24px 44px}
+  .wrap{max-width:780px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px}
+  .mark{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+  h1{font-size:30px;line-height:1.25;margin:22px 0 8px;font-weight:800}
+  .sub{font-size:15px;opacity:.92;margin:0}
+  main{max-width:780px;margin:-24px auto 40px;padding:0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;margin-bottom:18px}
+  h2{font-size:18px;margin:0 0 8px;font-weight:750}
+  h3{font-size:15px;margin:20px 0 6px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  p{margin:0 0 12px}
+  ul{margin:0 0 12px;padding-left:20px}
+  li{margin:5px 0}
+  a{color:#0d9edb}
+  .contact{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;
+  }
+  .btn{
+    display:inline-block;background:linear-gradient(135deg,#21c7a1,#0d9edb);color:#fff;
+    text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;
+  }
+  .zh{border-top:1px dashed var(--line);margin-top:24px;padding-top:22px}
+  .meta{color:var(--muted);font-size:13px}
+  .note{background:rgba(13,158,219,.08);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted)}
+  footer{max-width:780px;margin:0 auto 48px;padding:0 20px;color:var(--muted);font-size:13px;text-align:center}
+  code{background:rgba(127,127,127,.14);padding:1px 5px;border-radius:5px;font-size:13px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="mark">◆</span>SlimClip</div>
+    <h1>Support<br>使用帮助</h1>
+    <p class="sub">Short answers for compression, GIFs, privacy scrubbing and purchases.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Contact us / 联系我们</h2>
+    <p>Tell us your iPhone model and iOS version, and what you were trying to do. We usually reply within two working days.</p>
+    <div class="contact">
+      <a class="btn" href="mailto:gegesuiyuan@gmail.com?subject=SlimClip%20support">Email support</a>
+      <a class="btn" href="https://x.com/Qgg1688">@Qgg1688 on X</a>
+    </div>
+    <p class="meta" style="margin-top:12px">Contact address: <a href="mailto:gegesuiyuan@gmail.com">gegesuiyuan@gmail.com</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Frequently asked questions</h2>
+
+    <h3>Video compression</h3>
+    <p><strong>Which quality should I pick?</strong> “Balanced” (720p) is the best trade-off for messaging and social apps. “High” keeps 1080p detail; “Tiny” (480p) is for email and tight storage.</p>
+    <p><strong>Why is the result sometimes not smaller?</strong> If a video is already heavily compressed, re-encoding at a high preset can produce a similar or larger file. SlimClip tells you when that happens and never replaces your original — you choose what to keep.</p>
+    <p><strong>Does it work with 4K or HDR video?</strong> Yes, it re-encodes 4K down to the selected preset. HDR is converted to standard dynamic range, which is normally what chat apps expect.</p>
+
+    <h3>Live Photos</h3>
+    <p><strong>How do I get a video from a Live Photo?</strong> Open the “Live” tab, pick a Live Photo, choose Video and tap Export. The ~3-second clip stored with the photo is written as a standard video.</p>
+    <p><strong>Why does my GIF look choppy?</strong> A GIF samples about 8 frames per second to keep the file small. That is normal for GIFs and is what makes them shareable.</p>
+    <p><strong>Why does it say my item isn't a Live Photo?</strong> Only items with the LIVE badge in your library have a motion clip. Screenshots, edited exports and photos taken with Live Photo turned off don't.</p>
+    <p><strong>Why does SlimClip ask for photo library access?</strong> Reading the motion clip of a Live Photo requires the system's photo library permission. It is used only for the item you pick — the app never scans or uploads your library. You can change it any time in iOS Settings › SlimClip.</p>
+
+    <h3>Privacy &amp; metadata</h3>
+    <p><strong>What exactly is removed?</strong> GPS coordinates and altitude, camera make and model, lens and serial number, capture date, software tags, author/IPTC and Photoshop blocks — while keeping the photo upright.</p>
+    <p><strong>Does the photo lose quality?</strong> The image is decoded once and written as a high-quality JPEG, so it may look slightly different from the original HEIC and its file size can change. That is the price of stripping every tag.</p>
+    <p><strong>Is anything uploaded?</strong> No. SlimClip has no server, no account and no analytics. Airplane mode works fine.</p>
+
+    <h3>Pro &amp; purchases</h3>
+    <p><strong>What does the free plan include?</strong> 2 runs per day, shared across all three tools, reset at local midnight. Pro removes the limit.</p>
+    <p><strong>How much is Pro?</strong> $0.99 in the US storefront (Apple converts it for other regions), charged once. It is a permanent unlock — there is no subscription, nothing renews and there is nothing to cancel.</p>
+    <p><strong>I paid but Pro isn't showing.</strong> Open Settings inside the app and tap “Restore Purchases”. Make sure you are signed in with the same Apple Account used for the purchase.</p>
+    <p><strong>Refunds.</strong> All payments are handled by Apple. Request a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Privacy at a glance</h2>
+    <ul>
+      <li>No account, no sign-in.</li>
+      <li>No uploads: processing uses Apple frameworks on the device.</li>
+      <li>No analytics, no ads, no third-party SDKs.</li>
+      <li>Only the items you pick are read; results are added as new items.</li>
+    </ul>
+    <p>Read the full <a href="privacy-policy.html">Privacy Policy</a>.</p>
+  </section>
+
+  <section class="card">
+    <div class="zh" lang="zh-Hans">
+      <h2>中文版</h2>
+      <p><strong>压缩视频选哪档？</strong> 一般选“均衡（720p）”，体积和画质最划算；“高画质”保留 1080p 细节；“极致省流（480p）”适合邮件和存储告急时。</p>
+      <p><strong>为什么压完有时没变小？</strong> 已经压过很多次的视频再编码可能反而更大。App 会明确提示，并且原文件不会被覆盖，留哪个由你决定。</p>
+      <p><strong>实况照片怎么转视频？</strong> 打开“Live”标签，选一张实况照片，选 Video 后导出，照片里约 3 秒的动态片段会被写成普通视频；选 GIF 则生成循环动图。</p>
+      <p><strong>为什么第一次用实况会要相册权限？</strong> 读取实况照片里的动态片段需要系统相册权限，只用于你选中的那一张，不会扫描或上传整个相册；可随时在 iOS“设置 › SlimClip”里修改。</p>
+      <p><strong>抹除了哪些信息？</strong> GPS 经纬度与海拔、相机品牌型号、镜头与机身序列号、拍摄时间、软件标签、作者/IPTC 与 Photoshop 数据；同时保留照片正确的方向。</p>
+      <p><strong>免费版有什么限制？</strong> 每天 2 次（三个工具共用），本地零点重置；Pro 不限次数。</p>
+      <p><strong>Pro 多少钱？</strong> 美区 <strong>$0.99 一次买断</strong>（其他地区由 Apple 自动换算），永久解锁：不是订阅、不会续费、也无需取消。</p>
+      <p><strong>买了 Pro 没生效？</strong> 在 App 内“设置 › 恢复购买”点一下，并确认使用同一个 Apple 账户。退款请到 <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>，由 Apple 处理。</p>
+      <p><strong>会上传我的照片吗？</strong> 不会。没有服务器、没有账号、没有统计 SDK，飞行模式也能正常使用。</p>
+      <p class="meta">联系邮箱：<a href="mailto:gegesuiyuan@gmail.com">gegesuiyuan@gmail.com</a> · X：<a href="https://x.com/Qgg1688">@Qgg1688</a></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="note">
+      <strong>Still stuck?</strong> Send your iPhone model, iOS version and a one-line description of the problem to <a href="mailto:gegesuiyuan@gmail.com">gegesuiyuan@gmail.com</a> — we usually reply within two working days.
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 SlimClip · Made for iPhone · 100% on-device · <a href="https://x.com/Qgg1688">@Qgg1688</a></footer>
+</body>
+</html>
