@@ -19,6 +19,12 @@ import Foundation
 
 var failures: [String] = []
 
+// Never let the CI job hang: abort after 20 minutes wherever it is stuck.
+DispatchQueue.global().asyncAfter(deadline: .now() + 20 * 60) {
+    print("WATCHDOG: self-test ran longer than 20 minutes, aborting")
+    exit(3)
+}
+
 func check(_ condition: Bool, _ message: String) {
     if condition {
         print("  ok   \(message)")
@@ -191,23 +197,39 @@ func makeClip(
     }
     writer.startSession(atSourceTime: .zero)
 
-    if let audioInput, let audioReader, let audioOutput {
+    // Audio and video must be interleaved: feeding one whole track first makes the
+    // writer wait for the other one and the append callbacks never become ready.
+    var audioSample: CMSampleBuffer?
+    var audioDone = (audioInput == nil)
+    if let audioReader {
         guard audioReader.startReading() else {
             throw NSError(domain: "selftest", code: 3,
                           userInfo: [NSLocalizedDescriptionKey: "audio reader: \(String(describing: audioReader.error))"])
         }
-        while audioReader.status == .reading {
-            if audioInput.isReadyForMoreMediaData {
-                guard let sample = audioOutput.copyNextSampleBuffer() else { break }
-                guard audioInput.append(sample) else {
-                    throw NSError(domain: "selftest", code: 4,
-                                  userInfo: [NSLocalizedDescriptionKey: "audio append: \(String(describing: writer.error))"])
-                }
-            } else {
+        audioSample = audioOutput?.copyNextSampleBuffer()
+        if audioSample == nil {
+            audioDone = true
+            audioInput?.markAsFinished()
+        }
+    }
+
+    func pumpAudio(upTo time: Double) async throws {
+        while !audioDone, let input = audioInput, let sample = audioSample {
+            let stamp = CMTimeGetSeconds(CMSampleBufferGetPresentationTimeStamp(sample))
+            if stamp.isFinite, stamp > time { break }
+            while !input.isReadyForMoreMediaData {
                 try await Task.sleep(nanoseconds: 2_000_000)
             }
+            guard input.append(sample) else {
+                throw NSError(domain: "selftest", code: 4,
+                              userInfo: [NSLocalizedDescriptionKey: "audio append: \(String(describing: writer.error))"])
+            }
+            audioSample = audioOutput?.copyNextSampleBuffer()
+            if audioSample == nil {
+                audioDone = true
+                input.markAsFinished()
+            }
         }
-        audioInput.markAsFinished()
     }
 
     let frameCount = Int(seconds * Double(fps))
@@ -220,6 +242,7 @@ func makeClip(
         while !videoInput.isReadyForMoreMediaData {
             try await Task.sleep(nanoseconds: 2_000_000)
         }
+        try await pumpAudio(upTo: Double(frame) / Double(fps))
         var pixelBuffer: CVPixelBuffer?
         _ = CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pixelBuffer)
         guard let buffer = pixelBuffer else {
@@ -262,6 +285,7 @@ func makeClip(
         }
     }
     videoInput.markAsFinished()
+    try await pumpAudio(upTo: .infinity)
 
     await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
         writer.finishWriting { continuation.resume() }

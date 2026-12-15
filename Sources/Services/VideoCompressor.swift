@@ -356,8 +356,14 @@ enum VideoCompressor {
         var videoFinished = false
         var audioFinished = (audioInput == nil)
         var pipelineError: Error?
+        // A stuck encoder must not leave the user on a spinner forever.
+        let deadline = Date().addingTimeInterval(15 * 60)
 
         while true {
+            if Date() > deadline {
+                pipelineError = SCError.exportFailed
+                break
+            }
             var didWork = false
 
             if !videoFinished {
