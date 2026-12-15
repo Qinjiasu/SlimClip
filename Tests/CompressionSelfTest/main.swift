@@ -17,12 +17,27 @@
 import AVFoundation
 import Foundation
 
-var failures: [String] = []
+setvbuf(stdout, nil, _IONBF, 0)
 
-// Never let the CI job hang: abort after 20 minutes wherever it is stuck.
-DispatchQueue.global().asyncAfter(deadline: .now() + 20 * 60) {
-    print("WATCHDOG: self-test ran longer than 20 minutes, aborting")
-    exit(3)
+var failures: [String] = []
+var currentStage = "startup"
+var stageDeadline = Date().addingTimeInterval(240)
+
+func stage(_ name: String, seconds: Double = 240) {
+    currentStage = name
+    stageDeadline = Date().addingTimeInterval(seconds)
+    print("[stage] \(name)")
+}
+
+/// Aborts the whole run (with a named stage) instead of hanging a CI job forever.
+DispatchQueue.global().async {
+    while true {
+        Thread.sleep(forTimeInterval: 2)
+        if Date() > stageDeadline {
+            print("STAGE TIMEOUT during: \(currentStage)")
+            exit(4)
+        }
+    }
 }
 
 func check(_ condition: Bool, _ message: String) {
@@ -67,7 +82,7 @@ struct ClipInfo {
 
     var summary: String {
         String(
-            format: "%lld B, %dx%d displayed %dx%d, %@, %.0f bps, audio %@, %.2fs",
+            format: "%lld B, %dx%d (displayed %dx%d), %@, %.0f bps, audio %@, %.2fs",
             bytes, Int(naturalSize.width), Int(naturalSize.height),
             Int(displaySize.width), Int(displaySize.height),
             codec, bitrate, hasAudio ? "yes" : "no", duration
@@ -122,8 +137,11 @@ func makeTone(_ url: URL, seconds: Double) throws {
     try file.write(from: buffer)
 }
 
-/// Builds a noisy clip: random luma keeps the encoder spending its whole bitrate,
-/// so the result behaves like a real screen recording instead of a flat colour.
+/// Builds a noisy clip: random luma keeps the encoder spending its whole bitrate, so the
+/// result behaves like a real screen recording instead of a flat colour.
+///
+/// Video frames are appended first and audio is only allowed to catch up to the frame
+/// just written — feeding one whole track ahead of the other deadlocks AVAssetWriter.
 func makeClip(
     url: URL,
     width: Int,
@@ -197,8 +215,6 @@ func makeClip(
     }
     writer.startSession(atSourceTime: .zero)
 
-    // Audio and video must be interleaved: feeding one whole track first makes the
-    // writer wait for the other one and the append callbacks never become ready.
     var audioSample: CMSampleBuffer?
     var audioDone = (audioInput == nil)
     if let audioReader {
@@ -217,7 +233,13 @@ func makeClip(
         while !audioDone, let input = audioInput, let sample = audioSample {
             let stamp = CMTimeGetSeconds(CMSampleBufferGetPresentationTimeStamp(sample))
             if stamp.isFinite, stamp > time { break }
+            var waited = 0
             while !input.isReadyForMoreMediaData {
+                waited += 1
+                if waited > 4000 {
+                    throw NSError(domain: "selftest", code: 9,
+                                  userInfo: [NSLocalizedDescriptionKey: "audio input never ready at \(time)"])
+                }
                 try await Task.sleep(nanoseconds: 2_000_000)
             }
             guard input.append(sample) else {
@@ -239,10 +261,16 @@ func makeClip(
     }
     var seed: UInt64 = 0x9E37_79B9_7F4A_7C15
     for frame in 0..<frameCount {
+        var waited = 0
         while !videoInput.isReadyForMoreMediaData {
+            waited += 1
+            if waited > 5000 {
+                throw NSError(domain: "selftest", code: 10,
+                              userInfo: [NSLocalizedDescriptionKey: "video input never ready at frame \(frame)"])
+            }
             try await Task.sleep(nanoseconds: 2_000_000)
         }
-        try await pumpAudio(upTo: Double(frame) / Double(fps))
+
         var pixelBuffer: CVPixelBuffer?
         _ = CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pixelBuffer)
         guard let buffer = pixelBuffer else {
@@ -283,6 +311,9 @@ func makeClip(
             throw NSError(domain: "selftest", code: 7,
                           userInfo: [NSLocalizedDescriptionKey: "video append: \(String(describing: writer.error))"])
         }
+
+        // Audio may only catch up to the frame that was just written.
+        try await pumpAudio(upTo: Double(frame) / Double(fps))
     }
     videoInput.markAsFinished()
     try await pumpAudio(upTo: .infinity)
@@ -338,15 +369,17 @@ let workDirectory = URL(fileURLWithPath: NSTemporaryDirectory())
     .appendingPathComponent("slimclip-selftest", isDirectory: true)
 try? FileManager.default.createDirectory(at: workDirectory, withIntermediateDirectories: true)
 
+stage("tone")
 let toneURL = workDirectory.appendingPathComponent("tone.wav")
-try makeTone(toneURL, seconds: 14)
+try makeTone(toneURL, seconds: 12)
 
 // 1. The reported bug: a ~3.7 Mbps screen-recording-like clip, balanced 720p.
+stage("generate landscape 1080p")
 let landscapeURL = workDirectory.appendingPathComponent("landscape.mp4")
-print("generating 1920x1080 landscape clip…")
-try await makeClip(url: landscapeURL, width: 1920, height: 1080, seconds: 14, fps: 30,
+try await makeClip(url: landscapeURL, width: 1920, height: 1080, seconds: 10, fps: 30,
                    bitrate: 3_770_000, rotation: nil, audio: toneURL)
 
+stage("compress landscape balanced", seconds: 420)
 if let pair = try await compressAndInspect("landscape 3.7 Mbps", source: landscapeURL, preset: .balanced) {
     check(pair.after.bytes < pair.before.bytes, "balanced output is smaller than the source")
     check(Double(pair.after.bytes) < Double(pair.before.bytes) * 0.75, "balanced output is well under the source (<75%)")
@@ -357,22 +390,25 @@ if let pair = try await compressAndInspect("landscape 3.7 Mbps", source: landsca
 }
 
 // 2. Same clip at the other two steps.
+stage("compress landscape high", seconds: 420)
 if let pair = try await compressAndInspect("landscape 3.7 Mbps", source: landscapeURL, preset: .high) {
     check(pair.after.bytes < pair.before.bytes, "high output is smaller than the source")
     check(max(pair.after.displaySize.width, pair.after.displaySize.height) <= 1920, "high long edge capped at 1920")
 }
+stage("compress landscape small", seconds: 420)
 if let pair = try await compressAndInspect("landscape 3.7 Mbps", source: landscapeURL, preset: .small) {
     check(pair.after.bytes < pair.before.bytes, "small output is smaller than the source")
     check(max(pair.after.displaySize.width, pair.after.displaySize.height) <= 854, "small long edge capped at 854")
 }
 
 // 3. A portrait clip stored landscape with a 90° transform must stay portrait.
+stage("generate portrait")
 let portraitURL = workDirectory.appendingPathComponent("portrait.mp4")
-print("\ngenerating portrait clip (1080x1920 displayed via rotation)…")
 let rotation = CGAffineTransform(a: 0, b: 1, c: -1, d: 0, tx: 1080, ty: 0)
-try await makeClip(url: portraitURL, width: 1920, height: 1080, seconds: 8, fps: 30,
+try await makeClip(url: portraitURL, width: 1920, height: 1080, seconds: 6, fps: 30,
                    bitrate: 6_000_000, rotation: rotation, audio: toneURL)
 
+stage("compress portrait", seconds: 420)
 if let pair = try await compressAndInspect("portrait 1080x1920", source: portraitURL, preset: .balanced) {
     check(pair.before.displaySize == CGSize(width: 1080, height: 1920), "source really is portrait on screen")
     check(pair.after.displaySize == CGSize(width: 720, height: 1280), "portrait output is 720x1280")
@@ -382,17 +418,19 @@ if let pair = try await compressAndInspect("portrait 1080x1920", source: portrai
 }
 
 // 4. A tiny source must not be scaled up, and a silent clip must not fail.
+stage("generate silent")
 let silentURL = workDirectory.appendingPathComponent("silent-small.mp4")
-print("\ngenerating 640x360 silent clip…")
-try await makeClip(url: silentURL, width: 640, height: 360, seconds: 6, fps: 30,
+try await makeClip(url: silentURL, width: 640, height: 360, seconds: 5, fps: 30,
                    bitrate: 700_000, rotation: nil, audio: nil)
 
+stage("compress silent", seconds: 420)
 if let pair = try await compressAndInspect("silent 640x360", source: silentURL, preset: .high) {
     check(pair.after.displaySize == CGSize(width: 640, height: 360), "a small clip is not scaled up")
     check(!pair.after.hasAudio, "no audio track is invented for a silent clip")
     check(pair.after.bytes < pair.before.bytes, "silent output is smaller than the source")
 }
 
+stage("summary")
 print("\n================ RESULT ================")
 if failures.isEmpty {
     print("ALL CHECKS PASSED")
