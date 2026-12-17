@@ -496,7 +496,7 @@ enum EraseCore {
         levels.append(current)
 
         // Coarsest level: everything is local here, so plain relaxation converges fast.
-        var level = levels[levels.count - 1]
+        let level = levels[levels.count - 1]
         let mean = knownMean(level.pixels, level.mask, level.width, level.height)
         var planes = [Double](repeating: 0, count: level.width * level.height * 3)
         var known = [Bool](repeating: false, count: level.width * level.height)

@@ -167,7 +167,7 @@ struct MaskCanvas: View {
         let tint = SCTheme.accent.opacity(0.42)
 
         if stroke.points.count == 1 {
-            let centre = point(stroke.points[0], fit)
+            let centre = point(stroke.points[0], fit: fit)
             let rect = CGRect(
                 x: centre.x - radius,
                 y: centre.y - radius,
@@ -179,9 +179,9 @@ struct MaskCanvas: View {
         }
 
         var path = Path()
-        path.move(to: point(stroke.points[0], fit))
+        path.move(to: point(stroke.points[0], fit: fit))
         for item in stroke.points.dropFirst() {
-            path.addLine(to: point(item, fit))
+            path.addLine(to: point(item, fit: fit))
         }
         context.stroke(
             path,
