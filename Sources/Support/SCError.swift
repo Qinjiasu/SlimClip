@@ -12,6 +12,8 @@ enum SCError: LocalizedError {
     case metadataWriteFailed
     case permissionDenied
     case saveFailed
+    case nothingToErase
+    case eraseFailed
 
     var errorDescription: String? {
         switch self {
@@ -37,6 +39,10 @@ enum SCError: LocalizedError {
             return L10n.t("SlimClip can't save to your photo library. Allow “Add Photos Only” access in Settings › SlimClip.")
         case .saveFailed:
             return L10n.t("Saving to your photo library failed. Please try again.")
+        case .nothingToErase:
+            return L10n.t("Brush over the watermark or box it in first, then run the erase.")
+        case .eraseFailed:
+            return L10n.t("The erase didn't finish. Please try again with a smaller area.")
         }
     }
 }

@@ -7,6 +7,7 @@ import UIKit
 struct LivePhotoView: View {
     @EnvironmentObject private var store: StoreManager
     @EnvironmentObject private var quota: UsageQuotaManager
+    @EnvironmentObject private var shareCoach: ShareCoach
 
     @State private var pickerItem: PhotosPickerItem?
     @State private var asset: PHAsset?
@@ -46,6 +47,10 @@ struct LivePhotoView: View {
 
                 if hasResult {
                     resultCard
+                }
+
+                if shareCoach.shouldOfferShare {
+                    SharePromptCard(onDismiss: { })
                 }
 
                 tipsCard
@@ -255,6 +260,24 @@ struct LivePhotoView: View {
                 InfoBanner(kind: .success, text: banner)
             }
 
+            if let shareURL = resultVideo ?? resultGIF {
+                ResultShareBlock(
+                    stat: resultGIF != nil
+                        ? L10n.f("GIF ready · %@", FileStore.formatted(resultBytes))
+                        : L10n.f("Video ready · %@", FileStore.formatted(resultBytes)),
+                    note: L10n.t("Exported from a Live Photo on this iPhone — nothing uploaded."),
+                    message: L10n.f("Turned a Live Photo into a %@ file with SlimClip, on the iPhone.", FileStore.formatted(resultBytes)) + "\n" + ShareText.footer,
+                    subject: L10n.t("Made with SlimClip"),
+                    fileURL: shareURL,
+                    card: ShareCardContent(
+                        stat: resultGIF != nil ? L10n.t("Live Photo → GIF") : L10n.t("Live Photo → video"),
+                        note: L10n.f("%@ kept, made on the iPhone.", FileStore.formatted(resultBytes)),
+                        symbol: "livephoto"
+                    ),
+                    onShared: { shareCoach.noteShared() }
+                )
+            }
+
             VStack(spacing: 10) {
                 Button {
                     saveResult()
@@ -263,21 +286,12 @@ struct LivePhotoView: View {
                 }
                 .buttonStyle(PrimaryButtonStyle())
 
-                HStack(spacing: 10) {
-                    if let shareURL = resultVideo ?? resultGIF {
-                        ShareLink(item: shareURL) {
-                            Label(L10n.t("Share"), systemImage: "square.and.arrow.up")
-                        }
-                        .buttonStyle(SecondaryButtonStyle())
-                    }
-
-                    Button {
-                        clearResult()
-                    } label: {
-                        Label(L10n.t("Again"), systemImage: "arrow.clockwise")
-                    }
-                    .buttonStyle(SecondaryButtonStyle())
+                Button {
+                    clearResult()
+                } label: {
+                    Label(L10n.t("Again"), systemImage: "arrow.clockwise")
                 }
+                .buttonStyle(SecondaryButtonStyle())
             }
         }
     }
@@ -414,6 +428,7 @@ struct LivePhotoView: View {
                     try await PhotoLibrary.saveVideo(at: resultVideo)
                 }
                 banner = L10n.t("Saved to your photo library.")
+                shareCoach.noteSaveSucceeded()
             } catch {
                 errorMessage = error.localizedDescription
                 showError = true

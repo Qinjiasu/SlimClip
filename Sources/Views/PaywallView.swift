@@ -20,6 +20,8 @@ struct PaywallView: View {
         Feature(title: L10n.t("Video compression"), free: L10n.t("Yes"), pro: L10n.t("Yes")),
         Feature(title: L10n.t("Live Photo → GIF"), free: L10n.t("Yes"), pro: L10n.t("Yes")),
         Feature(title: L10n.t("Metadata scrub"), free: L10n.t("Yes"), pro: L10n.t("Yes")),
+        Feature(title: L10n.t("Watermark erase"), free: L10n.t("Yes"), pro: L10n.t("Yes")),
+        Feature(title: L10n.t("Day / night switch"), free: L10n.t("Yes"), pro: L10n.t("Yes")),
         Feature(title: L10n.t("Works offline"), free: L10n.t("Yes"), pro: L10n.t("Yes")),
         Feature(title: L10n.t("Account required"), free: L10n.t("No"), pro: L10n.t("No"))
     ]

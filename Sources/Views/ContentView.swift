@@ -4,11 +4,14 @@ enum MainTab: Hashable {
     case compress
     case live
     case scrub
+    case erase
 }
 
 struct ContentView: View {
     @EnvironmentObject private var store: StoreManager
     @EnvironmentObject private var quota: UsageQuotaManager
+    @EnvironmentObject private var appearance: AppearanceManager
+    @Environment(\.colorScheme) private var colorScheme
 
     @State private var selection: MainTab = .compress
     @State private var showSettings = false
@@ -24,6 +27,12 @@ struct ContentView: View {
                         Label(L10n.t("Compress"), systemImage: "arrow.down.right.and.arrow.up.left")
                     }
                     .tag(MainTab.compress)
+
+                EraseView()
+                    .tabItem {
+                        Label(L10n.t("Erase"), systemImage: "eraser.fill")
+                    }
+                    .tag(MainTab.erase)
 
                 LivePhotoView()
                     .tabItem {
@@ -63,6 +72,22 @@ struct ContentView: View {
             Spacer(minLength: 8)
 
             quotaCapsule
+
+            Button {
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    appearance.toggle(resolved: colorScheme)
+                }
+            } label: {
+                Image(systemName: appearance.mode.buttonIcon(resolved: colorScheme))
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(appearance.mode == .system ? Color.primary : SCTheme.accent)
+                    .frame(width: 36, height: 36)
+                    .background(Circle().fill(SCTheme.card))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(appearance.mode == .dark
+                                ? L10n.t("Switch to day mode")
+                                : L10n.t("Switch to night mode"))
 
             Button {
                 showSettings = true

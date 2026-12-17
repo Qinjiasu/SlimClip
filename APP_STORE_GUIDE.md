@@ -244,12 +244,12 @@ App › **价格与销售范围（Pricing and Availability）**：
 
 **副标题（30 字符内）**
 ```
-Shrink videos, strip GPS
+Shrink videos, erase marks
 ```
 
 **推广文本（170 字符内）**
 ```
-Compress 4K videos to a fraction of the size, turn Live Photos into GIFs, and remove GPS and camera metadata from photos. Everything runs on your iPhone — no upload, no account, no tracking.
+Compress 4K videos, erase watermarks from photos and videos, turn Live Photos into GIFs, and remove GPS and camera metadata. Everything runs on your iPhone — no upload, no account, no tracking.
 ```
 
 **描述**
@@ -262,21 +262,27 @@ Shrink 4K and HD videos with three honest presets: High (1080p), Balanced (720p)
 • LIVE PHOTO → VIDEO OR GIF
 Every Live Photo hides a three-second clip. Export it as a normal video, or turn it into a looping GIF that plays anywhere.
 
+• WATERMARK ERASE (1.1.0)
+Brush over a logo on a photo, or drag a box over a date stamp on a video, and SlimClip rebuilds the pixels from what surrounds them — smart fill, blur or mosaic. Videos are cleaned frame by frame and keep their audio and orientation. The fill runs entirely on the iPhone with our own code: no model download, no server.
+
 • PRIVACY SCRUB
 See exactly what your photos carry — GPS coordinates, camera and lens model, serial numbers, capture date — then remove it all in one tap. The photo stays upright and keeps its colours.
 
 • 100% ON DEVICE
 No account. No servers. No analytics. No ads. Turn on Airplane Mode and everything still works, because nothing ever leaves your iPhone.
 
-FREE: 2 runs per day across all three tools.
-PRO: unlimited runs for a one-time $0.99 unlock — no subscription, nothing renews.
+• DAY / NIGHT
+One tap on the sun / moon button flips the whole app between light and dark, or set it to follow iOS.
+
+FREE: 2 runs per day across all tools, watermark erase included.
+PRO: unlimited runs for a one-time $0.99 unlock — no subscription, nothing renews, and every future tool is included.
 
 Privacy policy: https://qinjiasu.github.io/SlimClip/privacy-policy.html
 ```
 
 **关键词（100 字符内，逗号分隔，不要重复 App 名）**
 ```
-compress video,resize video,shrink video,gif maker,live photo,remove exif,gps remover,metadata,privacy
+compress video,resize video,shrink video,watermark remover,remove watermark,erase logo,gif maker,live photo,remove exif,gps remover,metadata,privacy
 ```
 
 **支持 URL**：第 6 步的 `support.html`
@@ -323,6 +329,30 @@ All processing happens on-device with AVFoundation / Photos / ImageIO. No data i
 and the app works in Airplane Mode.
 
 Note: the app is iPhone-only and portrait-only by design.
+```
+
+---
+
+### 11.1 1.1.0 的审核备注补充（去水印 + 日夜切换 + 分享）
+
+```
+About the new Watermark Erase feature (1.1.0):
+- It is a generic pixel editor. The user paints over an area of their own photo (or boxes
+  an area of their own video) and the app rebuilds those pixels from the surrounding image
+  with code that ships inside the app. There is no model download, no server call, and no
+  library of third-party content.
+- The app does not fetch, download or re-host any third-party video or photo, and it does
+  not implement any site-specific "remove logo from TikTok/YouTube" workflow. Guideline
+  5.2.3 is not implicated: the user's own media is edited locally.
+- Output is always a new file; the original is never modified.
+
+Sharing: every result screen has an optional Share button (system share sheet) and Settings
+has a "Share SlimClip" row. Sharing unlocks nothing — no feature, no runs, no discount — so
+there is no incentivised sharing (Guideline 3.2.2 / 5.1.1 do not apply). The one-time
+suggestion after the first save can be dismissed with "Maybe later" and never returns.
+
+Day / night: a manual light/dark switch plus a "Follow system" option; the app respects the
+system setting by default.
 ```
 
 ---

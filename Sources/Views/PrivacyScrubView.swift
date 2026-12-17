@@ -6,6 +6,7 @@ import UIKit
 struct PrivacyScrubView: View {
     @EnvironmentObject private var store: StoreManager
     @EnvironmentObject private var quota: UsageQuotaManager
+    @EnvironmentObject private var shareCoach: ShareCoach
 
     @State private var pickerItem: PhotosPickerItem?
     @State private var originalURL: URL?
@@ -32,6 +33,10 @@ struct PrivacyScrubView: View {
                     }
                 } else {
                     pickerCard
+                }
+
+                if shareCoach.shouldOfferShare {
+                    SharePromptCard(onDismiss: { })
                 }
 
                 tipsCard
@@ -243,6 +248,22 @@ struct PrivacyScrubView: View {
                 InfoBanner(kind: .success, text: banner)
             }
 
+            ResultShareBlock(
+                stat: output.cleanReport.isClean
+                    ? L10n.t("Nothing left to trace")
+                    : L10n.f("%ld fields left", output.cleanReport.findings.count),
+                note: L10n.t("Rewritten on this iPhone — the photo never left your phone."),
+                message: ShareText.privacy(fields: max(0, output.originalReport.findings.count)),
+                subject: L10n.t("Made with SlimClip"),
+                fileURL: output.outputURL,
+                card: ShareCardContent(
+                    stat: L10n.f("%ld fields stripped", output.originalReport.findings.count),
+                    note: L10n.t("GPS, camera and date data gone, offline."),
+                    symbol: "eye.slash.fill"
+                ),
+                onShared: { shareCoach.noteShared() }
+            )
+
             VStack(spacing: 10) {
                 Button {
                     saveResult(output)
@@ -251,19 +272,12 @@ struct PrivacyScrubView: View {
                 }
                 .buttonStyle(PrimaryButtonStyle())
 
-                HStack(spacing: 10) {
-                    ShareLink(item: output.outputURL) {
-                        Label(L10n.t("Share"), systemImage: "square.and.arrow.up")
-                    }
-                    .buttonStyle(SecondaryButtonStyle())
-
-                    Button {
-                        reset()
-                    } label: {
-                        Label(L10n.t("Another"), systemImage: "arrow.clockwise")
-                    }
-                    .buttonStyle(SecondaryButtonStyle())
+                Button {
+                    reset()
+                } label: {
+                    Label(L10n.t("Another"), systemImage: "arrow.clockwise")
                 }
+                .buttonStyle(SecondaryButtonStyle())
             }
         }
     }
@@ -356,6 +370,7 @@ struct PrivacyScrubView: View {
             do {
                 try await PhotoLibrary.saveImage(at: output.outputURL)
                 banner = L10n.t("Saved to your photo library.")
+                shareCoach.noteSaveSucceeded()
             } catch {
                 errorMessage = error.localizedDescription
                 showError = true

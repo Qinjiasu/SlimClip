@@ -12,6 +12,7 @@ struct PickedVideo: Identifiable {
 struct VideoCompressView: View {
     @EnvironmentObject private var store: StoreManager
     @EnvironmentObject private var quota: UsageQuotaManager
+    @EnvironmentObject private var shareCoach: ShareCoach
 
     @State private var pickerItem: PhotosPickerItem?
     @State private var source: PickedVideo?
@@ -46,6 +47,10 @@ struct VideoCompressView: View {
 
                 if let result {
                     resultCard(result)
+                }
+
+                if shareCoach.shouldOfferShare {
+                    SharePromptCard(onDismiss: { })
                 }
 
                 tipsCard
@@ -236,6 +241,27 @@ struct VideoCompressView: View {
                 InfoBanner(kind: .success, text: banner)
             }
 
+            ResultShareBlock(
+                stat: result.isSmaller
+                    ? L10n.f("%ld%% smaller · %@ saved", Int((result.savedFraction * 100).rounded()), FileStore.formatted(result.savedBytes))
+                    : L10n.f("Repacked at %@", FileStore.formatted(result.compressedBytes)),
+                note: L10n.t("Compressed on this iPhone with Apple's hardware encoder — nothing uploaded."),
+                message: ShareText.compression(
+                    savedText: FileStore.formatted(result.savedBytes),
+                    percent: Int((result.savedFraction * 100).rounded())
+                ),
+                subject: L10n.t("Made with SlimClip"),
+                fileURL: result.outputURL,
+                card: ShareCardContent(
+                    stat: result.isSmaller
+                        ? L10n.f("%ld%% smaller", Int((result.savedFraction * 100).rounded()))
+                        : L10n.t("Repacked"),
+                    note: L10n.f("%@ saved on a %@ clip.", FileStore.formatted(result.savedBytes), FileStore.formattedDuration(result.duration)),
+                    symbol: "arrow.down.right.and.arrow.up.left"
+                ),
+                onShared: { shareCoach.noteShared() }
+            )
+
             VStack(spacing: 10) {
                 Button {
                     saveToLibrary(result.outputURL)
@@ -244,20 +270,13 @@ struct VideoCompressView: View {
                 }
                 .buttonStyle(PrimaryButtonStyle())
 
-                HStack(spacing: 10) {
-                    ShareLink(item: result.outputURL) {
-                        Label(L10n.t("Share"), systemImage: "square.and.arrow.up")
-                    }
-                    .buttonStyle(SecondaryButtonStyle())
-
-                    Button {
-                        self.result = nil
-                        self.banner = nil
-                    } label: {
-                        Label(L10n.t("Again"), systemImage: "arrow.clockwise")
-                    }
-                    .buttonStyle(SecondaryButtonStyle())
+                Button {
+                    self.result = nil
+                    self.banner = nil
+                } label: {
+                    Label(L10n.t("Again"), systemImage: "arrow.clockwise")
                 }
+                .buttonStyle(SecondaryButtonStyle())
             }
         }
     }
@@ -367,6 +386,7 @@ struct VideoCompressView: View {
             do {
                 try await PhotoLibrary.saveVideo(at: url)
                 banner = L10n.t("Saved to your photo library.")
+                shareCoach.noteSaveSucceeded()
             } catch {
                 errorMessage = error.localizedDescription
                 showError = true

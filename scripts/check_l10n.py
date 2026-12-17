@@ -51,7 +51,7 @@ def swift_keys():
     keys = set()
     for f in SRC.rglob("*.swift"):
         code = f.read_text(encoding="utf-8")
-        for m in re.finditer(r'L10n\.(?:t|f)\("((?:[^"\\]|\\.)*)"', code):
+        for m in re.finditer(r'L10n\.(?:t|f)\(\s*"((?:[^"\\]|\\.)*)"', code):
             keys.add(unescape(m.group(1)))
     return keys
 

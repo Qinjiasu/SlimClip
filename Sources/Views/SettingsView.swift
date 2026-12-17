@@ -3,6 +3,8 @@ import SwiftUI
 struct SettingsView: View {
     @EnvironmentObject private var store: StoreManager
     @EnvironmentObject private var quota: UsageQuotaManager
+    @EnvironmentObject private var appearance: AppearanceManager
+    @EnvironmentObject private var shareCoach: ShareCoach
     @Environment(\.dismiss) private var dismiss
 
     @State private var cacheBytes: Int64 = 0
@@ -16,6 +18,24 @@ struct SettingsView: View {
                     proCard
                         .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
                         .listRowBackground(Color.clear)
+                }
+
+                Section(L10n.t("Appearance")) {
+                    Picker(selection: Binding(
+                        get: { appearance.mode },
+                        set: { appearance.set($0) }
+                    )) {
+                        ForEach(AppearanceMode.allCases) { mode in
+                            Text(mode.shortTitle).tag(mode)
+                        }
+                    } label: {
+                        Label(L10n.t("Theme"), systemImage: "circle.lefthalf.filled")
+                    }
+                    .pickerStyle(.segmented)
+
+                    Text(L10n.t("The sun / moon button on the main screen flips day and night in one tap. “Auto” follows iOS."))
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
                 }
 
                 Section(L10n.t("Purchases")) {
@@ -72,6 +92,21 @@ struct SettingsView: View {
                 }
 
                 Section(L10n.t("Follow")) {
+                    ShareLink(
+                        item: ShareText.appURL,
+                        subject: Text(ShareText.appSubject),
+                        message: Text(ShareText.appMessage)
+                    ) {
+                        HStack {
+                            Label(L10n.t("Share SlimClip with a friend"), systemImage: "square.and.arrow.up.fill")
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                        }
+                    }
+                    .simultaneousGesture(TapGesture().onEnded { shareCoach.noteShared() })
+
                     Link(destination: AppLinks.xProfile) {
                         HStack {
                             Label(L10n.f("Follow %@ on X", AppLinks.xHandle), systemImage: "at")
