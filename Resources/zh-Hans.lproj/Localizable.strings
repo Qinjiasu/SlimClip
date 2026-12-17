@@ -249,7 +249,7 @@
 "On-device" = "纯本地";
 "Opening…" = "正在打开…";
 "Paint over the mark. The same paint is applied to every frame." = "把标记涂抹掉，每一帧都会套用同一块涂抹。";
-"Paintover a logo" = "涂掉一块水印";
+"Paint over a logo" = "涂掉一块水印";
 "Photo" = "照片";
 "Photos: paint over the mark, then pick Smart fill, Blur or Mosaic." = "照片：涂抹标记，再选智能填充、模糊或马赛克。";
 "Reading video…" = "正在读取视频…";

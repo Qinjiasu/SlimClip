@@ -104,7 +104,7 @@ struct EraseView: View {
             PhotosPicker(selection: $photoPicker, matching: .images, photoLibrary: .shared()) {
                 entryCard(
                     title: L10n.t("Photo"),
-                    subtitle: L10n.t("Paintover a logo"),
+                    subtitle: L10n.t("Paint over a logo"),
                     systemImage: "photo.fill"
                 )
             }
